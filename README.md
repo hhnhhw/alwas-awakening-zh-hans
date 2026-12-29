@@ -2,17 +2,17 @@
 
 这是面向 **Windows Steam 版《阿尔瓦的觉醒》（Alwa's Awakening）** 的非官方简体中文补丁，包含 200 条翻译和配套像素字库。
 
-## 下载与安装
+## 一键安装（推荐）
 
-1. 从 [GitHub Releases](https://github.com/hhnhhw/alwas-awakening-zh-hans/releases) 下载 `AlwasAwakening_ZH-Hans_v1.0.0.zip`，不要下载 GitHub 自动生成的 `Source code` 压缩包。
-2. 退出游戏。将补丁解压到一个单独的文件夹；在 Steam 库中右键游戏，选择「管理 → 浏览本地文件」，找到 `AlwasAwakening.exe` 所在目录。
-3. 在解压目录打开 PowerShell，运行以下命令，把示例路径换成实际游戏目录：
+1. 退出游戏，从 [GitHub Releases](https://github.com/hhnhhw/alwas-awakening-zh-hans/releases/latest) 下载 `AlwasAwakening_ZH-Hans_Setup_v1.1.0.exe`。
+2. 双击安装器。通常会自动找到 Steam 游戏目录；如果没找到，点「浏览…」，选择 `AlwasAwakening.exe` 所在的文件夹。可在 Steam 库中右键游戏，选择「管理 → 浏览本地文件」找到它。
+3. 点「安装补丁」，完成后从 Steam 启动游戏。简体中文默认启用。
 
-```powershell
-.\install.ps1 -GameDirectory "D:\SteamLibrary\steamapps\common\Alwa's Awakening"
-```
+无需解压或运行 PowerShell。安装器离线工作，校验游戏版本后才写入文件，不覆盖其他模组或修改原版游戏文件。**v1.1.0 只更换安装方式，汉化内容与 v1.0.0 相同**；已经安装 v1.0.0 的玩家无需重装。
 
-安装脚本只添加 `version.dll` 和 `AlwasAwakeningZH`，不会覆盖已有的同名文件或目录。启动游戏后默认启用简体中文，也可在游戏设置的语言选项中切换。卸载时先退出游戏，再用相同目录参数运行 `uninstall.ps1`；脚本会核对安装记录，不会移除与记录不符的 DLL。
+安装器没有 Windows 代码签名；请从本仓库的发行页下载，并在需要时比对发行说明中的 SHA-256。
+
+卸载时先退出游戏，再打开同一个安装器点「卸载补丁」。安装器仅卸载能识别的本补丁。如果汉化目录里另有自定义文件，请先移走；如果修改过译文或字库，请先备份修改内容并放回原文件。如果需要脚本安装方式，可从 [v1.0.0](https://github.com/hhnhhw/alwas-awakening-zh-hans/releases/tag/v1.0.0) 下载原版 ZIP。
 
 ## 验证范围
 
@@ -29,6 +29,15 @@ py -3 tools/package.py 1.0.0
 ```
 
 若工具链布局不同，可通过 `-SdkVersion` 和 `-MingwInclude` 指定。构建和打包输出分别在 `build/` 和 `dist/`。
+
+图形安装器在 `installer/`，用 Windows .NET Framework 4 编译。为确保发行版内嵌的是已经实测过的补丁，构建安装器时请传入 v1.0.0 ZIP 解压后的 `payload/version.dll`（脚本会校验 SHA-256）：
+
+```powershell
+.\build_installer.ps1 -PatchDll "<v1.0.0 解压目录>\payload\version.dll"
+.\test\installer_smoke.ps1 -GameDirectory "<游戏目录>"
+```
+
+安装器输出到 `dist/`，测试只在临时副本中安装或卸载补丁。
 
 ## 授权与致谢
 

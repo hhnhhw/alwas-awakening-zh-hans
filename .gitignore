@@ -16,3 +16,5 @@ __pycache__/
 *.resource
 AlwasAwakening_Data/
 AlwasAwakeningZH/
+installer-payload/
+*.pdb
