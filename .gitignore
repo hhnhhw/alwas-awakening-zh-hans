@@ -1,0 +1,18 @@
+# Local game assets, extracts, build output and personal test logs
+local-extract/
+backup/
+upstream-build/
+build/
+dist/
+*.log
+settings.dat
+__pycache__/
+*.pyc
+*.zip
+*.exe
+*.dll
+*.assets
+*.resS
+*.resource
+AlwasAwakening_Data/
+AlwasAwakeningZH/
